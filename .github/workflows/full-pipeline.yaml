@@ -42,8 +42,6 @@ jobs:
             --flow ${APP_NAME}-pipeline \
             --description "Build ${BUILD_NUMBER}: ${GIT_BRANCH}"
           
-          
-
       - name: Build application
         run: bash ci/build-app.sh
       - name: Test
@@ -54,6 +52,17 @@ jobs:
           name: code
           path: .
           include-hidden-files: true
+
+      - name: Attest application artifact
+        run: |
+          JAR_FILE=$(ls app/build/libs/app-*.jar)
+          kosli attest artifact ${JAR_FILE} \
+            --artifact-type file \
+            --flow ${APP_NAME}-pipeline \
+            --trail ${GIT_COMMIT} \
+            --name application \
+            --build-url ${BUILD_URL} \
+            --commit-url ${COMMIT_URL
   Linting:
     runs-on: ubuntu-latest
     needs: [Build]
