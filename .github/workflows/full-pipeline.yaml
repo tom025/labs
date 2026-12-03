@@ -110,6 +110,25 @@ jobs:
     - name: push docker
       run: bash ci/push-docker.sh
 
+    - name: Setup Kosli CLI
+      uses: kosli-dev/setup-cli-action@v5
+      with:
+        version:
+          2.55.1
+
+    - name: Attest Docker image
+      run: |
+        IMAGE_NAME="ghcr.io/${IMAGE}:latest"
+        kosli attest artifact ${IMAGE_NAME} \
+          --artifact-type oci \
+          --flow ${APP_NAME}-pipeline \
+          --trail ${GIT_COMMIT} \
+          --name docker-image \
+          --build-url ${BUILD_URL} \
+          --commit-url ${COMMIT_URL} \
+          --registry-username ${{ github.actor }} \
+          --registry-password ${{ secrets.GITHUB_TOKEN }}
+
     - name: Generate SBOM for the docker image
       uses: anchore/sbom-action@v0
       with:
