@@ -1,1 +1,7 @@
 * Using API keys with the cli is not great from a security perspective. Would be better if the cli was able to support oauth/oidc sso style login. That way you can have short-lived tokens
+
+* The same goes for machine to machine auth or CI. Either a client creds grant or even better use OIDC from the CI system. GH actions supports this, even Jenkins supports this. Less shared secrets that can be exposed.
+
+* Should maybe be pinning github actions in lab02
+
+* Much of the logic in the pipeline could be replaced with mise tasks. That way local and CI run exactly the same scripts
