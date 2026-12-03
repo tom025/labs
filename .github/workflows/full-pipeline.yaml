@@ -147,7 +147,7 @@ jobs:
           --name docker-image.sbom \
           --sbom-file sbom.spdx.json \
           --registry-username ${{ github.actor }} \
-          --registry-password ${{ secrets.GITHUB_TOKEN
+          --registry-password ${{ secrets.GITHUB_TOKEN }}
 
   Security-scan:
     runs-on: ubuntu-latest
