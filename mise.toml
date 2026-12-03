@@ -1,6 +1,20 @@
+min_version = "2026.10.4"
+
+[settings]
+# Required for [secrets.fnox] and task `secrets`
+experimental = true
+
 [tools]
 fnox = "1.51.0"
 "github:kosli-dev/cli" = "2.61.1"
 
 [env]
 KOSLI_ORG = "toms-org"
+
+# Secrets come from ./fnox.toml and are only given to tasks that list them
+[secrets.fnox]
+
+[tasks.kosli]
+description = "Run the kosli CLI with KOSLI_API_TOKEN"
+run = "kosli"
+secrets = ["KOSLI_API_TOKEN"]
