@@ -40,7 +40,7 @@ jobs:
         run: |
           kosli begin trail ${GIT_COMMIT} \
             --flow ${APP_NAME}-pipeline \ 
-            -description "Build ${BUILD_NUMBER}: ${GIT_BRANCH}"
+            --description "Build ${BUILD_NUMBER}: ${GIT_BRANCH}"
           
           
 
