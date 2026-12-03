@@ -18,3 +18,9 @@ KOSLI_ORG = "toms-org"
 description = "Run the kosli CLI with KOSLI_API_TOKEN"
 run = "kosli"
 secrets = ["KOSLI_API_TOKEN"]
+quiet = true  # don't echo the command; behave like the plain CLI
+
+# Project-scoped: set on entering this directory, removed on leaving.
+# `--` stops mise from reading kosli flags such as --help.
+[shell_alias]
+kosli = "mise run kosli --"
