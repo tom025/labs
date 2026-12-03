@@ -20,11 +20,26 @@ run = "kosli"
 secrets = ["KOSLI_API_TOKEN"]
 quiet = true  # don't echo the command; behave like the plain CLI
 
+[tasks."kosli:policy:test"]
+depends = ["ergo:install"]
+secrets = ["KOSLI_API_TOKEN"]
+run = """
+kosli evaluate policy \
+  --context trail=labs-pipeline/$(git rev-parse HEAD) \
+  --path policies/attestation-compliant/ \
+  --path policies/lib/ergo.rego \
+  --params '{"artifact": "application", "attestation": "unit-tests"}'
+"""
+
 [tasks."ergo:install"]
 description = "Download ergo lib"
+sources = ["policies/.ergo-version"]
+outputs = ["policies/lib/ergo.rego"]
 run = """
+set -eo pipefail
+version="$(tr -d '[:space:]' < policies/.ergo-version)"
 curl -L --create-dirs -o policies/lib/ergo.rego \
-  https://github.com/kosli-dev/ergo/releases/download/rego-v0.5.0/ergo.rego
+  "https://github.com/kosli-dev/ergo/releases/download/rego-v$version/ergo.rego"
 """
 
 # Project-scoped: set on entering this directory, removed on leaving.
