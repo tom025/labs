@@ -62,7 +62,7 @@ jobs:
             --trail ${GIT_COMMIT} \
             --name application \
             --build-url ${BUILD_URL} \
-            --commit-url ${COMMIT_URL
+            --commit-url ${COMMIT_URL}
   Linting:
     runs-on: ubuntu-latest
     needs: [Build]
