@@ -20,6 +20,13 @@ run = "kosli"
 secrets = ["KOSLI_API_TOKEN"]
 quiet = true  # don't echo the command; behave like the plain CLI
 
+[tasks."ergo:install"]
+description = "Download ergo lib"
+run = """
+curl -L --create-dirs -o policies/lib/ergo.rego \
+  https://github.com/kosli-dev/ergo/releases/download/rego-v0.5.0/ergo.rego
+"""
+
 # Project-scoped: set on entering this directory, removed on leaving.
 # `--` stops mise from reading kosli flags such as --help.
 [shell_alias]
