@@ -1,0 +1,12 @@
+env = "exec"
+
+[daemon]
+enabled = true
+
+[providers.op]
+type = "1password"
+account = "koslias.1password.com"
+vault = "Employee"
+
+[secrets]
+KOSLI_API_TOKEN = { provider = "op", value = "tom025 Kosli lab/credential" }
