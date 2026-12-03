@@ -1,0 +1,1 @@
+* Using API keys with the cli is not great from a security perspective. Would be better if the cli was able to support oauth/oidc sso style login. That way you can have short-lived tokens
