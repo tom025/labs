@@ -266,6 +266,17 @@ jobs:
     runs-on: ubuntu-latest
     needs: [Docker-image, Security-scan, Component-test, Performance-test, Controls]
     steps:
+    - name: Setup Kosli CLI
+      uses: kosli-dev/setup-cli-action@v5
+      with:
+        version:
+          2.55.1
+    - name: Assert Compliance
+      run: |
+        IMAGE_NAME="ghcr.io/${IMAGE}:latest"
+        kosli assert artifact ${IMAGE_NAME} \
+          --artifact-type oci \
+          --flow ${APP_NAME}-pipeline
     - name: Download code
       uses: actions/download-artifact@v8
       with:
