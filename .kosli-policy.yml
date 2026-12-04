@@ -1,0 +1,11 @@
+_schema: https://docs.kosli.com/schemas/policy/v1
+artifacts:
+  provenance:
+    required: true
+  trail-compliance:
+    required: true
+  attestations:
+    - type: decision
+      for_control: LAB-001
+    - type: decision
+      for_control: LAB-002
