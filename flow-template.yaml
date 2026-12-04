@@ -11,5 +11,9 @@ trail:
       attestations:
         - name: security-scan
           type: generic
+        - name: sbom
+          type: sbom
         - name: LAB-001-decision
-
+          type: decision
+        - name: LAB-002-decision
+          type: decision
