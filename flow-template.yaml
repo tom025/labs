@@ -13,8 +13,6 @@ trail:
           type: generic
         - name: sbom
           type: sbom
-        - name: performance-test
-          type: generic
         - name: LAB-001-decision
           type: decision
         - name: LAB-002-decision
