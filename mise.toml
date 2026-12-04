@@ -20,7 +20,7 @@ run = "kosli"
 secrets = ["KOSLI_API_TOKEN"]
 quiet = true  # don't echo the command; behave like the plain CLI
 
-[tasks."kosli:policy:test"]
+[tasks."kosli:policy:attestation-compliant:test"]
 depends = ["ergo:install"]
 secrets = ["KOSLI_API_TOKEN"]
 run = """
@@ -29,6 +29,17 @@ kosli evaluate policy \
   --path policies/attestation-compliant/ \
   --path policies/lib/ergo.rego \
   --params '{"artifact": "application", "attestation": "unit-tests"}'
+"""
+
+[tasks."kosli:policy:attestation-compliant:publish"]
+depends = ["ergo:install"]
+secrets = ["KOSLI_API_TOKEN"]
+run = """
+kosli publish rego-policy attestation-compliant \
+  --path policies/attestation-compliant/ \
+  --path policies/lib/ergo.rego \
+  --input-schema trail \
+  --name "Attestation is compliant"
 """
 
 [tasks."ergo:install"]
