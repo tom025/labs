@@ -250,7 +250,7 @@ jobs:
             --params '{"artifact": "application", "attestation": "unit-tests"}' \
             --control LAB-001 \
             --flow ${APP_NAME}-pipeline \
-            --trail ${GIT_COMMIT}
+            --trail ${GIT_COMMIT} \
             --fingerprint ${FINGERPRINT}
       - name: Decide LAB-002 Vulnerability scanning
         run: |
