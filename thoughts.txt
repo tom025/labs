@@ -5,3 +5,5 @@
 * Should maybe be pinning github actions in lab02
 
 * Much of the logic in the pipeline could be replaced with mise tasks. That way local and CI run exactly the same scripts
+
+* Question: Why is the LAB001 Quality assurance recorded against the docker image not the application jar?
